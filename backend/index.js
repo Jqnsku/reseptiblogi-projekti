@@ -1,8 +1,9 @@
-require('dotenv').config()
+require('dotenv').config();
+const { supabase } = require('./database.js')
+
 const cors = require('cors')
 const express = require('express')
 const app = express()
-const { supabase } = require('./database.js')
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken')
 
@@ -73,7 +74,7 @@ app.post('/recipes', authenticateToken, async (request, response) => {
     const { title, category, food_type, description, ingredients, instructions, image_url, prep_time, cook_time, servings } = request.body
 
 
-    if (!title || !category || !food_type || !description || !ingredients || !instructions || 
+    if (!title || !category || !food_type || !description || !ingredients || !instructions ||
         prep_time == null || cook_time == null || servings == null) {
         return response.status(400).json({
             error: 'Missing fields'
@@ -142,10 +143,10 @@ app.get('/recipe/:recipe_id', async (request, response) => {
         .single()
 
     if (error || !data) {
-    return response.status(404).json({
-        error: 'Recipe not found'
-    })
-}
+        return response.status(404).json({
+            error: 'Recipe not found'
+        })
+    }
 
     response.json(data);
 })

@@ -91,6 +91,8 @@ const NewRecipeForm = ({ addRecipe,
 //  <input value={newFoodType} onChange={handleFoodTypeChange} />
 
 function KotiSivu({ recipes = [], setRecipes, user, isLogged, token }) {
+    console.log("recipes:", recipes);
+    console.log("onko taulukko:", Array.isArray(recipes));
 
     const [showRecipeForm, setShowRecipeForm] = useState(false)
     const [showRecipeModal, setShowRecipeModal] = useState(false)

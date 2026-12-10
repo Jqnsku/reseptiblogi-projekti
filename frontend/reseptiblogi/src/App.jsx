@@ -124,6 +124,8 @@ function App() {
   useEffect(() => {
     axios.get(`${API_URL}/recipes`)
       .then(response => {
+        console.log(typeof response.data);
+        console.log(response.data.slice(0, 100));
         setRecipes(response.data)
       })
       .catch(error => {
