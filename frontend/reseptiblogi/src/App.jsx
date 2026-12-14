@@ -4,6 +4,7 @@ import axios from 'axios'
 import { Routes, Route, useNavigate, useParams, Link } from 'react-router-dom'
 import KotiSivu from './pages/KotiSivu'
 import YksiSivu from './pages/YksiSivu'
+import KaikkiReseptit from './pages/KaikkiReseptit'
 import Ruokablogi from './assets/Ruokablogi2.png'
 
 const API_URL = import.meta.env.VITE_API_URL
@@ -248,9 +249,9 @@ function App() {
   // }
 
   return (
-    <div className='sivu'>
+    <div>
 
-      <header className='yläpalkki'>
+      <header className='ylapalkki'>
         <div className='logon-sijainti'>
           <div className='logo'>
             <Link to='/'>
@@ -363,6 +364,16 @@ function App() {
             />
           }
         />
+
+        <Route
+          path='/recipes'
+          element={
+            <KaikkiReseptit
+              recipes={recipes}
+            />
+          }
+        />
+
       </Routes>
 
     </div>

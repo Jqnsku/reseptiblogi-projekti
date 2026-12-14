@@ -80,138 +80,140 @@ function YksiSivu({ recipes, user, token }) {
   if (!recipe) return <p> Ladataan... </p>
 
   return (
-    <div className='kokoSivu'>
-      <div className='takaisin-nappi'>
-        <Link to='/'>
-          <img src={nuoli} alt='takaisin' className='nuoli-icon' />
-          Takaisin resepteihin
-        </Link>
-      </div>
+    <div className='yksisivu-container'>
+      <div className='kokoSivu'>
+        <div className='takaisin-nappi'>
+          <Link to='/'>
+            <img src={nuoli} alt='takaisin' className='nuoli-icon' />
+            Takaisin etusivulle
+          </Link>
+        </div>
 
-      <div className='yksisivu'>
+        <div className='yksisivu'>
 
-        <img src={recipe.image_url}></img>
+          <img src={recipe.image_url}></img>
 
-        <div className='resepti-sisältö'>
-          <h1> {recipe.title} </h1>
-          <p className='yksi-kuvaus'> {recipe.description} </p>
+          <div className='resepti-sisältö'>
+            <p className='resepti-paaotsikko'> {recipe.title} </p>
+            <p className='lyhyt-kuvaus'> {recipe.description} </p>
 
-          <div className='reseptiInfo'>
+            <div className='reseptiInfo'>
 
-            <div className='info'>
-              <div className='tieto'> Valmisteluaika </div>
+              <div className='info'>
+                <div className='tieto'> Valmisteluaika </div>
 
-              <div className='info-rivi'>
-                <img src={kello} alt="kello" className="icon" />
-                <div className='määrä'> {recipe.prep_time} minuuttia </div>
+                <div className='info-rivi'>
+                  <img src={kello} alt="kello" className="icon" />
+                  <div className='määrä'> {recipe.prep_time} minuuttia </div>
+                </div>
+              </div>
+
+              <div className='info'>
+                <div className='tieto'> Kypsennysaika </div>
+
+                <div className='info-rivi'>
+                  <img src={kello} alt="kello" className="icon" />
+                  <div className='määrä'> {recipe.cook_time} minuuttia </div>
+                </div>
+              </div>
+
+              <div className='info'>
+                <div className='tieto'> Annoksia </div>
+
+                <div className='info-rivi'>
+                  <img src={ihminen} alt="ihminen" className="icon" />
+                  <div className='määrä'> {recipe.servings} </div>
+                </div>
               </div>
             </div>
 
-            <div className='info'>
-              <div className='tieto'> Kypsennysaika </div>
-
-              <div className='info-rivi'>
-                <img src={kello} alt="kello" className="icon" />
-                <div className='määrä'> {recipe.cook_time} minuuttia </div>
-              </div>
-            </div>
-
-            <div className='info'>
-              <div className='tieto'> Annoksia </div>
-
-              <div className='info-rivi'>
-                <img src={ihminen} alt="ihminen" className="icon" />
-                <div className='määrä'> {recipe.servings} </div>
-              </div>
-            </div>
-          </div>
-
-          <h2>Ainekset</h2>
-          <ul>
-            {recipe.ingredients.split(',').map((item, index) => (
-              <li key={index}>{item.trim()}</li>
-            ))}
-          </ul>
-
-          <h2>Ohjeet</h2>
-          <ol>
-            {recipe.instructions.split(',').map((step, index) => (
-              <li key={index}>{step.trim()}</li>
-            ))}
-          </ol>
-
-          <div className='resepti-kommentti'>
-          </div>
-          <form onSubmit={handleAddComment} className='Kommentti-form'>
-            <h2> Kommentit </h2>
-
-
-            <textarea
-              value={newComment}
-              onChange={(event) => setNewComment(event.target.value)}
-              placeholder='Kirjoita kommentti...'
-            />
-            <button type='submit'> Lähetä kommentti </button>
-          </form>
-
-          <ul className='kommenttilista'>
-            {comments
-              .filter(comment => String(comment.recipe_id) === id)
-
-              .map(comment => (
-                <li className='kommentti' key={comment.comment_id}>
-
-                  <div className='kommentti-header'>
-                    <span className='kommentti-käyttäjä'>
-                      {comment.user?.username}
-                    </span>
-
-                    <span className='kommentti-pv'>
-                      {new Date(comment.created_at).toLocaleDateString('fi-FI')}
-                    </span>
-                  </div>
-
-                  <div className='kommentti-sisältö'>
-                    {comment.content}
-                  </div>
-
-                  {user?.username === comment.user?.username && (
-                    <button className='poista-kommentti'
-                      onClick={() => {
-                        setCommentToDelete(comment.comment_id)
-                        setShowDeleteModal(true)
-                      }}>
-                      Poista kommentti
-                    </button>
-                  )}
-                  {/* deleteComment(comment.comment_id, setComments) */}
-                </li>
+            <p className='valiotsikko'>Ainekset</p>
+            <ul>
+              {recipe.ingredients.split(',').map((item, index) => (
+                <li className='ainesosat' key={index}>{item.trim()}</li>
               ))}
-          </ul>
-          {showDeleteModal && (
-            <div className='modal-overlay'>
-              <div className='modal'>
+            </ul>
 
-                <h3> Poista kommentti </h3>
+            <p className='valiotsikko'>Ohjeet</p>
+            <ol>
+              {recipe.instructions.split(',').map((step, index) => (
+                <li className='valmistusohjeet' key={index}>{step.trim()}</li>
+              ))}
+            </ol>
 
-                <p> Haluatko varmasti poistaa kommentin? </p>
-
-                <button onClick={() => {
-                  deleteComment(commentToDelete)
-                  setShowDeleteModal(false)
-                }}>
-                  Poista
-                </button>
-
-                <button onClick={() => {
-                  setShowDeleteModal(false)
-                  setCommentToDelete(null)
-                }}>
-                  Peruuta
-                </button>
-              </div>
+            <div className='resepti-kommentti'>
             </div>
-          )}
+            <form onSubmit={handleAddComment} className='Kommentti-form'>
+              <p className='valiotsikko'> Kommentit </p>
+
+
+              <textarea
+                value={newComment}
+                onChange={(event) => setNewComment(event.target.value)}
+                placeholder='Kirjoita kommentti...'
+              />
+              <button type='submit'> Lähetä kommentti </button>
+            </form>
+
+            <ul className='kommenttilista'>
+              {comments
+                .filter(comment => String(comment.recipe_id) === id)
+
+                .map(comment => (
+                  <li className='kommentti' key={comment.comment_id}>
+
+                    <div className='kommentti-header'>
+                      <span className='kommentti-käyttäjä'>
+                        {comment.user?.username}
+                      </span>
+
+                      <span className='kommentti-pv'>
+                        {new Date(comment.created_at).toLocaleDateString('fi-FI')}
+                      </span>
+                    </div>
+
+                    <div className='kommentti-sisältö'>
+                      {comment.content}
+                    </div>
+
+                    {user?.username === comment.user?.username && (
+                      <button className='poista-kommentti'
+                        onClick={() => {
+                          setCommentToDelete(comment.comment_id)
+                          setShowDeleteModal(true)
+                        }}>
+                        Poista kommentti
+                      </button>
+                    )}
+                    {/* deleteComment(comment.comment_id, setComments) */}
+                  </li>
+                ))}
+            </ul>
+            {showDeleteModal && (
+              <div className='modal-overlay'>
+                <div className='modal'>
+
+                  <h3> Poista kommentti </h3>
+
+                  <p> Haluatko varmasti poistaa kommentin? </p>
+
+                  <button onClick={() => {
+                    deleteComment(commentToDelete)
+                    setShowDeleteModal(false)
+                  }}>
+                    Poista
+                  </button>
+
+                  <button onClick={() => {
+                    setShowDeleteModal(false)
+                    setCommentToDelete(null)
+                  }}>
+                    Peruuta
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

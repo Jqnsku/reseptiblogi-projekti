@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import axios from 'axios'
 import { supabase } from '../supabaseClient'
 import kello from '../assets/kello.svg'
@@ -268,19 +268,41 @@ function KotiSivu({ recipes = [], setRecipes, user, isLogged, token }) {
 
 
     return (
-        <div>
-            <div className='tietoa'>
-                <h2> Viimeisimmät reseptit </h2>
-                <p> Löydä herkullisia reseptejä, joita yhteisömme on jakanut </p>
-            </div>
+        <div className='kotisivu-sisalto'>
+            <div className='haku-tieto'>
 
-            <div className='haku-lisäys'>
-                <input
-                    className='hakupalkki'
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder='Hae resepti nimellä...'
-                />
+                <div className='hero-sisalto'>
+
+                    <div className='hero-otsikko'>
+                        <p>
+                            Herkullisia reseptejä
+                            <br />
+                            arkeen ja juhlaan
+                        </p>
+
+                        <div className="sydan-viiva">
+                            <span></span>
+                            <span className="sydan">♡</span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div className='hero-kuva'>
+                        <img src='/images/granola.jpg'
+                            alt='granola'
+                        />
+                    </div>
+                </div>
+
+                <div className='otsikko-palkki'>
+                    <input
+                        className='hakupalkki'
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        placeholder='Hae reseptejä...'
+                    />
+                </div>
+
                 {isLogged &&
                     <div className='uusi-resepti'>
                         <p> Lisää uusi resepti </p>
@@ -343,8 +365,14 @@ function KotiSivu({ recipes = [], setRecipes, user, isLogged, token }) {
                 </div>
             )}
 
+            <div className='otsikko-viivoilla'>
+                <span></span>
+                <p> Kaikki reseptit </p>
+                <span></span>
+            </div>
+
             <div className='reseptit'>
-                {filtered.map(recipe => (
+                {filtered.slice(0, 3).map(recipe => (
                     <div
                         className='resepti'
                         key={recipe.recipe_id}
@@ -358,8 +386,8 @@ function KotiSivu({ recipes = [], setRecipes, user, isLogged, token }) {
                             />
 
                             <div className='otsikko-kuvaus'>
-                                <p className='otsikko'> {recipe.title}</p>
-                                <p className='kuvaus'> {recipe.description}</p>
+                                <p className='reseptikortti-otsikko'> {recipe.title}</p>
+                                <p className='reseptikortti-kuvaus'> {recipe.description}</p>
 
 
 
@@ -383,6 +411,15 @@ function KotiSivu({ recipes = [], setRecipes, user, isLogged, token }) {
                     </div>
                 ))}
             </div>
+
+            <div className='nappi-viivoilla'>
+                <span></span>
+                <Link to="/recipes" className='kaikkireseptit-nappi'>
+                    Selaa kaikkia reseptejä
+                </Link>
+                <span></span>
+            </div>
+
         </div>
     )
 }
