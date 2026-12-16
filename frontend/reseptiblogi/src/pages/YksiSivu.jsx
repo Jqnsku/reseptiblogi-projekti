@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useLocation } from 'react-router-dom'
 import nuoli from '../assets/nuoli.svg'
 import ihminen from '../assets/ihminen.svg'
 import kello from '../assets/kello.svg'
 
 function YksiSivu({ recipes, user, token }) {
+  const location = useLocation();
+
   const { id } = useParams()
 
   const recipe = recipes.find(r => String(r.recipe_id) === id)
@@ -83,9 +85,9 @@ function YksiSivu({ recipes, user, token }) {
     <div className='yksisivu-container'>
       <div className='kokoSivu'>
         <div className='takaisin-nappi'>
-          <Link to='/'>
+          <Link to={location.state.from}>
             <img src={nuoli} alt='takaisin' className='nuoli-icon' />
-            Takaisin etusivulle
+            {location.state.from === "/" ? "Takaisin etusivulle" : "Takaisin resepteihin"}
           </Link>
         </div>
 
@@ -216,7 +218,7 @@ function YksiSivu({ recipes, user, token }) {
           </div>
         </div>
       </div>
-    </div>
+    </div >
     // className='kommentti-kontentti'
   )
 }

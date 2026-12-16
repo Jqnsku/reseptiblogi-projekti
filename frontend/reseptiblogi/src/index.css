@@ -50,11 +50,14 @@ ol {
 }
 
 .otsikko-palkki {
+    width: 100%;
+    max-width: 1000px;
     display: flex;
     flex-direction: column;
     padding: 10px;
     border-radius: 10px;
     margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .logo {
@@ -89,8 +92,11 @@ ol {
     margin: 0;
     cursor: pointer;
     font-size: 16px;
-    color: black;
-    /* tai haluamasi väri */
+    color: #6d412a;
+}
+
+h2 {
+    color: #6d412a;
 }
 
 .re-nappi {
@@ -268,7 +274,20 @@ ol {
     margin-bottom: 1rem;
 }
 
+.lomake-kentta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lomake-kentta label {
+    color: #6d412a;
+    font-size: 15px;
+    font-weight: 500;
+}
+
 .x-nappi {
+    color: #6d412a;
     border: none;
     background: none;
 
@@ -282,11 +301,13 @@ ol {
 input {
     width: 100%;
     padding: 10px;
+    cursor: text;
 
     margin: 6px 0;
 
     border: 1px solid #ccc;
     border-radius: 6px;
+    box-sizing: border-box;
 }
 
 button {
@@ -295,8 +316,8 @@ button {
     border: none;
     border-radius: 20px;
 
-    background: #4f46e5;
-    color: rgb(0, 0, 0);
+    background: #80634D;
+    color: rgb(255, 255, 255);
 
     cursor: pointer;
 }
@@ -307,7 +328,7 @@ button {
 
 .form-napit2 {
     background-color: #ffffff;
-    color: #120b97;
+    color: #80634D;
     border: none;
     justify-content: center;
     width: 100%;
@@ -721,10 +742,6 @@ li {
 .modal textarea {
     width: 100%;
     padding: 8px;
-}
-
-input {
-    cursor: text;
 }
 
 /* body {

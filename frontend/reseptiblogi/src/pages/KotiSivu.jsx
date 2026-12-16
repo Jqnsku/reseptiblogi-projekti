@@ -376,7 +376,7 @@ function KotiSivu({ recipes = [], setRecipes, user, isLogged, token }) {
                     <div
                         className='resepti'
                         key={recipe.recipe_id}
-                        onClick={() => navigate(`/recipe/${recipe.recipe_id}`)}
+                        onClick={() => navigate(`/recipe/${recipe.recipe_id}`, { state: { from: "/" } })}
                     >
                         <div className='kaikkiReseptit'>
 

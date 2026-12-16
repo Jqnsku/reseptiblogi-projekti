@@ -24,12 +24,25 @@ const API_URL = import.meta.env.VITE_API_URL
 const LoginForm = ({ handleLogin, username, password, handleUnChange, handlePwChange, setShowForm }) => {
   return (
     <form onSubmit={handleLogin}>
-      <div>
-        Käyttäjänimi: <input value={username} onChange={handleUnChange} />
+      <div className='lomake-kentta'>
+        <label htmlFor='username'>Käyttäjänimi:</label>
+        <input id='username'
+          type='text'
+          value={username}
+          onChange={handleUnChange}
+        />
       </div>
-      <div>
-        Salasana: <input type='password' value={password} onChange={handlePwChange} />
+
+      <div className='lomake-kentta'>
+        <label htmlFor='password'>Salasana:</label>
+        <input
+          id='password'
+          type='password'
+          value={password}
+          onChange={handlePwChange}
+        />
       </div>
+
       <button className='form-napit' type='submit'> Kirjaudu sisään </button>
       <button className='form-napit2' type='button' onClick={() =>
         setShowForm("register")}> Ei ole käyttäjää? Luo käyttäjä </button>
@@ -41,15 +54,36 @@ const SignupForm = ({ handleSignup, newUsername, newEmail, newPassword, handleNu
   handleNpChange, setShowForm }) => {
   return (
     <form onSubmit={handleSignup}>
-      <div>
-        Nimi: <input value={newUsername} onChange={handleNuChange} />
+      <div className='lomake-kentta'>
+        <label htmlFor='new-username'>Nimi:</label>
+        <input
+          id='new-username'
+          type='text'
+          value={newUsername}
+          onChange={handleNuChange}
+        />
       </div>
-      <div>
-        Sähköposti: <input value={newEmail} onChange={handleNeChange} />
+
+      <div className='lomake-kentta'>
+        <label htmlFor='new-email'>Sähköposti:</label>
+        <input
+          id='new-email'
+          type='email'
+          value={newEmail}
+          onChange={handleNeChange}
+        />
       </div>
-      <div>
-        Salasana: <input type='password' value={newPassword} onChange={handleNpChange} />
+
+      <div className='lomake-kentta'>
+        <label htmlFor='new-password'>Salasana:</label>
+        <input
+          id='new-password'
+          type='password'
+          value={newPassword}
+          onChange={handleNpChange}
+        />
       </div>
+
       <button className='form-napit' type='submit'> Rekisteröidy </button>
       <button className='form-napit2' type='button' onClick={() =>
         setShowForm("login")}> Onko sinulla tili? Kirjaudu </button>
@@ -204,7 +238,6 @@ function App() {
       })
   }
 
-  // Uloskirjautuminen
   const logout = () => {
     localStorage.removeItem('token')
     localStorage.removeItem('user')
@@ -214,11 +247,9 @@ function App() {
     setShowForm(null)
   }
 
-  // Kirjautumislomakkeen kentät
   const handleUnChange = (event) => setUsername(event.target.value)
   const handlePwChange = (event) => setPassword(event.target.value)
 
-  // Rekisteröitymislomakkeen kentät
   const handleNuChange = (event) => setNewUsername(event.target.value)
   const handleNeChange = (event) => setNewEmail(event.target.value)
   const handleNpChange = (event) => setNewPassword(event.target.value)
@@ -307,6 +338,12 @@ function App() {
               <button className='x-nappi' onClick={() => setShowForm(null)}>
                 X
               </button>
+            </div>
+
+            <div className="sydan-viiva">
+              <span></span>
+              <span className="sydan">♡</span>
+              <span></span>
             </div>
 
             {showForm === "login" && (
