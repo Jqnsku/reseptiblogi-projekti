@@ -1,6 +1,21 @@
-.sivu {
-    padding: 15px 30px;
+.kotisivu-sisalto {
+    display: flex;
+    flex-direction: column;
+    background-color: #F3EDE5;
+    padding: 24px;
+    gap: 24px;
+    min-height: 100vh;
 }
+
+.kaikkireseptit-sisalto {
+    display: flex;
+    flex-direction: column;
+    background-color: #F3EDE5;
+    padding: 24px;
+    gap: 24px;
+    min-height: 100vh;
+}
+
 
 ol {
     padding-left: 0;
@@ -9,23 +24,40 @@ ol {
     padding-bottom: 20px;
 }
 
-.yläpalkki {
+.ylapalkki {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    padding-bottom: 20px;
-
     border-bottom: 1px solid #DDD;
-    background-color: white;
+    background-color: #e6dfd6;
+    padding: 16px 24px;
+}
+
+.haku-tieto {
+    padding: 15px 20px;
+    border-radius: 10px;
 }
 
 .hakupalkki {
     width: 100%;
-    max-width: 400px;
+    max-width: 800px;
+    margin: 0 auto;
     height: 40px;
     padding: 0 12px;
     font-size: 16px;
     border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.otsikko-palkki {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .logo {
@@ -60,12 +92,15 @@ ol {
     margin: 0;
     cursor: pointer;
     font-size: 16px;
-    color: black;
-    /* tai haluamasi väri */
+    color: #6d412a;
+}
+
+h2 {
+    color: #6d412a;
 }
 
 .re-nappi {
-    background-color: #4f46e5;
+    background-color: #80634D;
     color: white;
 
     border: none;
@@ -82,48 +117,153 @@ ol {
     flex-direction: row;
     height: 150px;
     width: 200px; */
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
     width: 100%;
     height: 200px;
     object-fit: cover;
 }
 
-.otsikko {
+.reseptikortti-otsikko {
+    color: #6d412a;
     font-weight: bold;
+    font-size: 20px;
 }
 
-.otsikkoKuvaus {
+.otsikko-kuvaus {
     display: flex;
     flex-direction: column;
     padding: 10px;
 }
 
-.kuvaus {
-    color: rgb(100, 100, 100);
+.hero-sisalto {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.hero-otsikko {
+    text-align: center;
+    font-size: 45px;
+    width: 100%;
+}
+
+.hero-otsikko p {
+    color: #6d412a;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.hero-kuva {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.hero-kuva img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.nappi-viivoilla {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nappi-viivoilla span {
+    flex: 1;
+    height: 2px;
+    background-color: #C9B6A3;
+}
+
+.nappi-viivoilla {
+    margin: 0;
+    color: #6d412a;
+    font-size: 30px;
+}
+
+.esittelyteksti {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #6d412a;
+    font-size: 17px;
+}
+
+.kaikkireseptit-nappi {
+    font-size: 16px;
+    padding: 10px 40px;
+    border-radius: 16px;
+    color: #ffffff;
+    background-color: #80634D;
+}
+
+.otsikko-viivoilla {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.otsikko-viivoilla span {
+    flex: 1;
+    height: 2px;
+    background-color: #C9B6A3;
+}
+
+.otsikko-viivoilla p {
+    margin: 0;
+    color: #6d412a;
+    font-size: 30px;
+}
+
+.sydan-viiva {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    max-width: 220px;
+    margin: 0 auto;
+}
+
+.sydan-viiva span:not(.sydan) {
+    flex: 1;
+    height: 2px;
+    background-color: #C9B6A3;
+}
+
+.sydan {
+    color: #80634D;
+    font-size: 32px;
+    line-height: 1;
+}
+
+.reseptikortti-kuvaus {
+    color: #6d412a;
+    font-size: 20px;
 }
 
 .modal {
-    background: white;
+    background: #F3EDE5;
     width: 400px;
     max-width: 90%;
-
     padding: 1.5rem;
     border-radius: 12px;
-
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-
     animation: pop 0.2s ease;
 }
 
 .modal-overlay {
     position: fixed;
     inset: 0;
-
     background: rgba(0, 0, 0, 0.6);
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     z-index: 1000;
 }
 
@@ -134,7 +274,20 @@ ol {
     margin-bottom: 1rem;
 }
 
+.lomake-kentta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lomake-kentta label {
+    color: #6d412a;
+    font-size: 15px;
+    font-weight: 500;
+}
+
 .x-nappi {
+    color: #6d412a;
     border: none;
     background: none;
 
@@ -148,11 +301,13 @@ ol {
 input {
     width: 100%;
     padding: 10px;
+    cursor: text;
 
     margin: 6px 0;
 
     border: 1px solid #ccc;
     border-radius: 6px;
+    box-sizing: border-box;
 }
 
 button {
@@ -161,8 +316,8 @@ button {
     border: none;
     border-radius: 20px;
 
-    background: #4f46e5;
-    color: rgb(0, 0, 0);
+    background: #80634D;
+    color: rgb(255, 255, 255);
 
     cursor: pointer;
 }
@@ -173,7 +328,7 @@ button {
 
 .form-napit2 {
     background-color: #ffffff;
-    color: #120b97;
+    color: #80634D;
     border: none;
     justify-content: center;
     width: 100%;
@@ -209,20 +364,40 @@ button:hover {
     cursor: pointer;
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    background-color: #ffffff;
+}
+
+.otsikot {
+    font-size: 20px;
+    font-weight: bold;
 }
 
 .reseptit {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    padding-top: 20px;
 }
+
+/* .otsikko-reseptit {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 10px;
+} */
 
 .aineksetOhjeet {
     display: flex;
     flex-direction: column;
     padding: 10px;
     white-space: pre-line;
+}
+
+.yksisivu-container {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #F3EDE5;
+    box-sizing: border-box;
 }
 
 .kokoSivu {
@@ -232,7 +407,6 @@ button:hover {
     width: 800px;
     padding: 20px;
     margin: 0;
-    flex-direction: column;
     background-size: cover;
     border: none;
     border-radius: 1%;
@@ -272,40 +446,92 @@ h1 {
 
 /* width: 100%; */
 
-.reseptiInfo {
+.resepti-info {
     display: flex;
+    align-items: center;
     gap: 20px;
     padding-bottom: 20px;
     color: rgb(100, 100, 100);
+
     /* flex-wrap: wrap; */
+}
+
+.kortti-tieto {
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .yksisivu .reseptiInfo {
     border-bottom: 1px solid #DDD;
 }
 
+.reseptiInfo {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
 .info {
     display: flex;
+    /* align-items: center; */
     flex-direction: column;
+    gap: 6px;
+}
+
+.info-rivi {
+    display: flex;
     align-items: center;
+    gap: 6px;
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+.lyhyt-kuvaus {
+    font-size: 18px;
+    color: #6d412a;
+}
+
+.valiotsikko {
+    font-size: 25px;
+    color: #6d412a;
+}
+
+.ainesosat {
+    color: #6d412a;
+    font-size: 16px;
+}
+
+.valmistusohjeet {
+    color: #6d412a;
+    font-size: 16px;
 }
 
 .tieto {
-    font-size: 12px;
-    color: rgb(100, 100, 100);
+    display: flex;
+    font-size: 15px;
+    color: #6d412a;
+    align-items: center;
+    gap: 6px;
 }
 
 .määrä {
-    font-size: 16px;
+    font-size: 17px;
+    color: #6d412a;
     /* font-weight: bold; */
 }
 
 a {
     text-decoration: none;
-    color: rgb(0, 0, 0);
+    color: #6d412a;
 }
 
 .takaisin-nappi {
+    font-size: 20px;
     padding-bottom: 20px;
     font-weight: bold;
     display: flex;
@@ -349,12 +575,13 @@ a {
 }
 
 .Kommentti-form button {
+    font-size: 16px;
     margin-top: 10px;
     width: fit-content;
     padding: 8px 12px;
     border-radius: 6px;
     border: none;
-    background-color: #333;
+    background-color: #80634D;
     color: white;
     cursor: pointer;
 }
@@ -409,23 +636,25 @@ a {
     padding: 20px;
 }
 
-ul {
-    list-style: none;
+/* ul {
     padding-left: 0;
     margin-left: 0;
+} */
+
+ul,
+ol {
+    padding-left: 20px;
+    margin: 0;
 }
 
 li {
-    list-style: none;
+    white-space: normal;
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 .uusi-resepti {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.haku-lisäys {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -450,7 +679,16 @@ li {
 
 .resepti-modal-overlay {
     position: fixed;
-    inset: 0;
+
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* inset: 0;
 
     background: rgba(0, 0, 0, 0.6);
 
@@ -458,22 +696,40 @@ li {
     justify-content: center;
     align-items: center;
 
-    padding: 20px;
+    padding: 20px; */
     /* 
     z-index: 1000; */
 }
 
 .resepti-modal-header {
-    position: sticky;
-    top: 0;
-    background: white;
-    z-index: 10;
-    padding-bottom: 10px;
-
+    width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    background: #f5f5f5;
+    position: sticky;
+    z-index: 10;
+    padding-bottom: 10px;
     margin-bottom: 1rem;
+
+
+    /* width: 100%;
+    top: 0;
+    background: white;
+
+ 
+    box-sizing: border-box; */
+}
+
+.uusi-kategoria {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.valitse-tyyppi {
+    padding-bottom: 20px;
 }
 
 .modal form {
@@ -491,3 +747,7 @@ li {
 /* body {
   overflow: hidden;
 } */
+.resepti-paaotsikko {
+    font-size: 40px;
+    color: #6d412a;
+}

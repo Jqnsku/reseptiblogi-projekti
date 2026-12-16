@@ -1,10 +1,13 @@
+
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 import { Routes, Route, useNavigate, useParams, Link } from 'react-router-dom'
 import KotiSivu from './pages/KotiSivu'
 import YksiSivu from './pages/YksiSivu'
+import KaikkiReseptit from './pages/KaikkiReseptit'
 import Ruokablogi from './assets/Ruokablogi2.png'
 
+const API_URL = import.meta.env.VITE_API_URL
 
 // handleSearchSubmit <form onSubmit={handleSearchSubmit}>
 // const SearchForm = ({ search, handleSearchChange }) => {
@@ -21,13 +24,25 @@ import Ruokablogi from './assets/Ruokablogi2.png'
 const LoginForm = ({ handleLogin, username, password, handleUnChange, handlePwChange, setShowForm }) => {
   return (
     <form onSubmit={handleLogin}>
-      <div>
+      <div className='lomake-kentta'>
+        <label htmlFor='username'>Käyttäjänimi:</label>
+        <input id='username'
+          type='text'
+          value={username}
+          onChange={handleUnChange}
+        />
+      </div>
 
-        Käyttäjänimi: <input value={username} onChange={handleUnChange} />
+      <div className='lomake-kentta'>
+        <label htmlFor='password'>Salasana:</label>
+        <input
+          id='password'
+          type='password'
+          value={password}
+          onChange={handlePwChange}
+        />
       </div>
-      <div>
-        Salasana: <input type='password' value={password} onChange={handlePwChange} />
-      </div>
+
       <button className='form-napit' type='submit'> Kirjaudu sisään </button>
       <button className='form-napit2' type='button' onClick={() =>
         setShowForm("register")}> Ei ole käyttäjää? Luo käyttäjä </button>
@@ -39,16 +54,36 @@ const SignupForm = ({ handleSignup, newUsername, newEmail, newPassword, handleNu
   handleNpChange, setShowForm }) => {
   return (
     <form onSubmit={handleSignup}>
-      <div>
+      <div className='lomake-kentta'>
+        <label htmlFor='new-username'>Nimi:</label>
+        <input
+          id='new-username'
+          type='text'
+          value={newUsername}
+          onChange={handleNuChange}
+        />
+      </div>
 
-        Nimi: <input value={newUsername} onChange={handleNuChange} />
+      <div className='lomake-kentta'>
+        <label htmlFor='new-email'>Sähköposti:</label>
+        <input
+          id='new-email'
+          type='email'
+          value={newEmail}
+          onChange={handleNeChange}
+        />
       </div>
-      <div>
-        Sähköposti: <input value={newEmail} onChange={handleNeChange} />
+
+      <div className='lomake-kentta'>
+        <label htmlFor='new-password'>Salasana:</label>
+        <input
+          id='new-password'
+          type='password'
+          value={newPassword}
+          onChange={handleNpChange}
+        />
       </div>
-      <div>
-        Salasana: <input type='password' value={newPassword} onChange={handleNpChange} />
-      </div>
+
       <button className='form-napit' type='submit'> Rekisteröidy </button>
       <button className='form-napit2' type='button' onClick={() =>
         setShowForm("login")}> Onko sinulla tili? Kirjaudu </button>
@@ -83,23 +118,12 @@ const SignupForm = ({ handleSignup, newUsername, newEmail, newPassword, handleNu
 // }
 
 function App() {
-
-  useEffect(() => {
-    const savedToken = localStorage.getItem('token')
-    const savedUser = localStorage.getItem('user')
-
-    if (savedToken && savedUser) {
-      setToken(savedToken)
-      setUser(JSON.parse(savedUser))
-      setIsLogged(true)
-    }
-  }, [])
-
   const [recipes, setRecipes] = useState([])
-
-  const [isLogged, setIsLogged] = useState(false)
-
   const [user, setUser] = useState(null)
+  const [token, setToken] = useState(null)
+
+  const isLogged = Boolean(user)
+
   const [showForm, setShowForm] = useState(null)
   const [errorMessage, setErrorMessage] = useState(null)
 
@@ -107,67 +131,61 @@ function App() {
 
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  // const [email, setEmail] = useState('')
 
   const [newUsername, setNewUsername] = useState('')
   const [newEmail, setNewEmail] = useState('')
   const [newPassword, setNewPassword] = useState('')
 
-  // const [newTitle, setNewTitle] = useState('')
-  // const [newDescription, setNewDescription] = useState('')
-  // const [newIngredients, setNewIngredients] = useState('')
-  // const [newInstructions, setNewInstructions] = useState('')
-  // const [newImage, setNewImage] = useState('')
-
   const [search, setSearch] = useState('')
 
-  const [token, setToken] = useState(null)
-
-  // const [showRecipeForm, setShowRecipeForm] = useState(false)
-
+  // Haetaan tallennettu kirjautuminen
   useEffect(() => {
-    axios
-      .get('http://localhost:3001/recipes')
+    const savedToken = localStorage.getItem('token')
+    const savedUser = localStorage.getItem('user')
+
+    if (savedToken && savedUser && savedUser !== "undefined") {
+      try {
+        setToken(savedToken)
+        setUser(JSON.parse(savedUser))
+      } catch (error) {
+        console.error('Tallennetun käyttäjän lukeminen epäonnistui:', error)
+        localStorage.removeItem('token')
+        localStorage.removeItem('user')
+      }
+    }
+  }, [])
+
+  // Haetaan reseptit
+  useEffect(() => {
+    axios.get(`${API_URL}/recipes`)
       .then(response => {
+        console.log(typeof response.data);
+        console.log(response.data.slice(0, 100));
         setRecipes(response.data)
+      })
+      .catch(error => {
+        console.error(
+          'Reseptien haku epäonnistui:',
+          error.response?.data || error.message
+        )
       })
   }, [])
 
-
-  // useEffect(() => {
-  //   axios
-  //     .get('http://localhost:3001/user')
-  //     .then(response => {
-  //       setUser(response.data)
-  //     })
-  // }, [])
-
-  // useEffect(() => {
-  //   axios
-  //     .get('http://localhost:3001/comments')
-  //     .then(response => {
-  //       setComments(response.data)
-  //     })
-  // }, [])
-
+  // Kirjautuminen
   const handleLogin = (event) => {
     event.preventDefault()
+    setErrorMessage(null)
 
-    axios
-      .post('http://localhost:3001/login', {
-        username: username.trim(),
-        password
-      })
+    axios.post(`${API_URL}/login`, {
+      username: username.trim(),
+      password
+    })
       .then(response => {
         localStorage.setItem('token', response.data.token)
         localStorage.setItem('user', JSON.stringify(response.data.user))
 
-        // console.log("LOGIN RESPONSE:", response.data)
-        // console.log("TOKEN:", response.data.token)
-
         setToken(response.data.token)
         setUser(response.data.user)
-        setIsLogged(true)
 
         setUsername('')
         setPassword('')
@@ -175,45 +193,49 @@ function App() {
         setErrorMessage(null)
       })
       .catch(error => {
-        setErrorMessage(error.response?.data?.error)
+        const message = error.response?.data?.error
 
-        if (errorMessage === 'Password missing') {
+        if (message === 'Password missing') {
           setErrorMessage('Salasana puuttuu')
-        } else if (errorMessage === 'Username missing') {
+        } else if (message === 'Username missing') {
           setErrorMessage('Käyttäjänimi puuttuu')
-        } else if (errorMessage === 'Invalid username or password') {
+        } else if (message === 'Invalid username or password') {
           setErrorMessage('Väärä käyttäjänimi tai salasana')
+        } else {
+          setErrorMessage('Kirjautuminen epäonnistui')
         }
       })
   }
 
+  // Rekisteröityminen
   const handleSignup = (event) => {
     event.preventDefault()
+    setErrorMessage(null)
 
-    const signupObject = { username: newUsername, email: newEmail, password: newPassword }
+    const signupObject = {
+      username: newUsername,
+      email: newEmail,
+      password: newPassword
+    }
 
-    axios
-      .post('http://localhost:3001/register', signupObject)
+    axios.post(`${API_URL}/register`, signupObject)
       .then(response => {
-
         localStorage.setItem('token', response.data.token)
-        localStorage.setItem('user', response.data.user)
+        localStorage.setItem('user', JSON.stringify(response.data.user))
 
         setToken(response.data.token)
         setUser(response.data.user)
-        setIsLogged(true)
 
         setNewUsername('')
         setNewEmail('')
         setNewPassword('')
         setShowForm(null)
       })
-  }
-
-  const login = () => {
-    setUser({ username: username })
-    setUsername('')
-    setPassword('')
+      .catch(error => {
+        setErrorMessage(
+          error.response?.data?.error || 'Rekisteröityminen epäonnistui'
+        )
+      })
   }
 
   const logout = () => {
@@ -222,7 +244,6 @@ function App() {
 
     setToken(null)
     setUser(null)
-    setIsLogged(false)
     setShowForm(null)
   }
 
@@ -246,7 +267,6 @@ function App() {
   //     ingredients: newIngredients, instructions: newInstructions, image_url: newImage
   //   }
 
-
   //   axios
   //     .post('http://localhost:3001/recipe', newRecipeObject)
   //     .then(response => {
@@ -260,25 +280,23 @@ function App() {
   // }
 
   return (
-    <div className='sivu'>
+    <div>
 
-      <header className='yläpalkki'>
+      <header className='ylapalkki'>
         <div className='logon-sijainti'>
           <div className='logo'>
             <Link to='/'>
               <img src={Ruokablogi} alt='blogi-logo' className='blogi-logo' />
             </Link>
           </div>
-
         </div>
 
         {errorMessage &&
-          <p> {errorMessage} </p>
+          <p>{errorMessage}</p>
         }
 
         <div className='nappi-sijainti'>
           {!isLogged ? (
-
             <div className='napit'>
               <button className='ks-nappi' onClick={() => setShowForm("login")}>
                 Kirjaudu sisään
@@ -291,7 +309,6 @@ function App() {
             user && (
               <div className='käyttäjä'>
                 <h2> Tervetuloa {user.username} </h2>
-
                 <button onClick={logout}>
                   Kirjaudu ulos
                 </button>
@@ -303,35 +320,14 @@ function App() {
 
       {/* <div className='uusi-resepti'>
         <p> Lisää uusi resepti </p>
-
         <button className='resepti-nappi'
           onClick={() => setShowRecipeForm(!showRecipeForm)}>
           +
         </button>
       </div> */}
 
-      {/* {showRecipeForm && (
-        <>
-          <h4> Lisää uusi resepti </h4>
-          <NewRecipeForm
-            addRecipe={addRecipe}
-            newTitle={newTitle}
-            newDescription={newDescription}
-            newIngredients={newIngredients}
-            newInstructions={newInstructions}
-            newImage={newImage}
-            handleTitleChange={handleTitleChange}
-            handleDescriptionChange={handleDescriptionChange}
-            handleIngredientsChange={handleIngredientsChange}
-            handleInstructionChange={handleInstructionChange}
-            handleImageChange={handleImageChange}
-          />
-        </>
-      )} */}
-
       {!isLogged && showForm && (
         <div className='modal-overlay' onClick={() => setShowForm(null)}>
-
           <div className='modal' onClick={(event) => event.stopPropagation()}>
 
             <div className='modal-header'>
@@ -344,6 +340,12 @@ function App() {
               </button>
             </div>
 
+            <div className="sydan-viiva">
+              <span></span>
+              <span className="sydan">♡</span>
+              <span></span>
+            </div>
+
             {showForm === "login" && (
               <div className='kirjautuminen'>
                 <LoginForm
@@ -352,7 +354,8 @@ function App() {
                   username={username}
                   password={password}
                   handleUnChange={handleUnChange}
-                  handlePwChange={handlePwChange} />
+                  handlePwChange={handlePwChange}
+                />
               </div>
             )}
 
@@ -366,20 +369,48 @@ function App() {
                   newPassword={newPassword}
                   handleNuChange={handleNuChange}
                   handleNeChange={handleNeChange}
-                  handleNpChange={handleNpChange} />
+                  handleNpChange={handleNpChange}
+                />
               </div>
             )}
           </div>
         </div>
       )}
 
-
       <Routes>
-        <Route path='/'
-          element={<KotiSivu recipes={recipes} user={user} isLogged={isLogged} token={token} />} />
+        <Route
+          path='/'
+          element={
+            <KotiSivu
+              recipes={recipes}
+              setRecipes={setRecipes}
+              user={user}
+              isLogged={isLogged}
+              token={token}
+            />
+          }
+        />
 
-        <Route path='/recipe/:id'
-          element={<YksiSivu recipes={recipes} user={user} token={token} />} />
+        <Route
+          path='/recipe/:id'
+          element={
+            <YksiSivu
+              recipes={recipes}
+              user={user}
+              token={token}
+            />
+          }
+        />
+
+        <Route
+          path='/recipes'
+          element={
+            <KaikkiReseptit
+              recipes={recipes}
+            />
+          }
+        />
+
       </Routes>
 
     </div>

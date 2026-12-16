@@ -1,8 +1,9 @@
-require('dotenv').config()
+require('dotenv').config();
+const { supabase } = require('./database.js')
+
 const cors = require('cors')
 const express = require('express')
 const app = express()
-const { supabase } = require('./database.js')
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken')
 
@@ -13,7 +14,6 @@ app.use(cors())
 if (!process.env.SECRET) {
     throw new Error('SECRET missing')
 }
-console.log("SECRET:", process.env.SECRET)
 
 const authenticateToken = (request, response, next) => {
     const authHeader = request.headers.authorization
@@ -74,7 +74,7 @@ app.post('/recipes', authenticateToken, async (request, response) => {
     const { title, category, food_type, description, ingredients, instructions, image_url, prep_time, cook_time, servings } = request.body
 
 
-    if (!title || !category || !food_type || !description || !ingredients || !instructions || 
+    if (!title || !category || !food_type || !description || !ingredients || !instructions ||
         prep_time == null || cook_time == null || servings == null) {
         return response.status(400).json({
             error: 'Missing fields'
@@ -112,6 +112,12 @@ app.post('/recipes', authenticateToken, async (request, response) => {
     response.json(data);
 })
 
+app.get('/', (request, response) => {
+    response.json({
+        message: 'Reseptiblogi API is running!'
+    });
+});
+
 app.get('/recipes', async (request, response) => {
 
     const { data, error } = await supabase
@@ -137,12 +143,52 @@ app.get('/recipe/:recipe_id', async (request, response) => {
         .single()
 
     if (error || !data) {
-    return response.status(404).json({
-        error: 'Recipe not found'
-    })
-}
+        return response.status(404).json({
+            error: 'Recipe not found'
+        })
+    }
 
     response.json(data);
+})
+
+app.get('/categories', async (request, response) => {
+    const { data, error } = await supabase
+        .from('recipes')
+        .select('category')
+
+    if (error) {
+        console.error('Error fetching categories:', error)
+        return response.status(500).json({
+            error: error.message,
+            code: error.code
+        })
+    }
+
+    const categories = [
+        ...new Set(data.map(recipe => recipe.category).filter(Boolean))
+    ]
+
+    response.json(categories)
+})
+
+app.get('/food-types', async (request, response) => {
+    const { data, error } = await supabase
+        .from('recipes')
+        .select('food_type')
+
+    if (error) {
+        console.error('Error fetching food types:', error)
+        return response.status(500).json({
+            error: error.message,
+            code: error.code
+        })
+    }
+
+    const foodTypes = [
+        ...new Set(data.map(recipe => recipe.food_type).filter(Boolean))
+    ]
+
+    response.json(foodTypes)
 })
 
 
@@ -196,7 +242,7 @@ app.post('/comments', authenticateToken, async (request, response) => {
 
     const { data, error } = await supabase
         .from('comments')
-        .insert([{ recipe_id, user_id, content, created_at: new Date() }])
+        .insert([{ recipe_id, user_id, content, create_at: new Date() }])
         .select(`
     *,
     user:user_id(username)
